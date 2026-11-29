@@ -15,8 +15,8 @@ rm -rf "$BUILD"; mkdir -p "$BUILD"/{loadgen,plugin,tools}
 "$JDK/jar" cf "$KIT/build/loadgen.jar" -C "$BUILD/loadgen" .
 "$JDK/javac" --release 25 -nowarn -d "$BUILD/plugin" -cp "$LIBCP" $(find "$KIT/plugin/src" -name '*.java')
 cp "$KIT/plugin/resources/plugin.yml" "$BUILD/plugin/"
-"$JDK/jar" cf "$KIT/build/confluence-bench-plugin.jar" -C "$BUILD/plugin" .
+"$JDK/jar" cf "$KIT/build/diffluence-bench-plugin.jar" -C "$BUILD/plugin" .
 if compgen -G "$KIT/tools/src/*.java" >/dev/null; then
   "$JDK/javac" --release 25 -nowarn -d "$BUILD/tools" $(find "$KIT/tools/src" -name '*.java')
 fi
-echo "built: $KIT/build/loadgen.jar $KIT/build/confluence-bench-plugin.jar"
+echo "built: $KIT/build/loadgen.jar $KIT/build/diffluence-bench-plugin.jar"

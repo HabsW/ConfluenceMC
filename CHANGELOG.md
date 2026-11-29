@@ -8,4 +8,4 @@
 - Locator Bar skips scans that cannot connect anything (F4)
 - Entity tracker visibility checks on worker threads (F6)
 - Far-from-player searches, empty effect flushes and grass/mycelium lookups made cheaper (F8)
-- `-Dconfluence.verify=true` recomputes every optimized result the Paper way and logs mismatches
+- `-Ddiffluence.verify=true` recomputes every optimized result the Paper way and logs mismatches

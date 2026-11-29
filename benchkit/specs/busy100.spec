@@ -1,3 +1,3 @@
-# busy-100: official Paper vs Confluence ($CONFLUENCE_JAR, default $BENCH_DATA/jars/confluence-dev.jar)
+# busy-100: official Paper vs Diffluence ($DIFFLUENCE_JAR, default $BENCH_DATA/jars/diffluence-dev.jar)
 stock stock
-confluence confluence
+diffluence diffluence

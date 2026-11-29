@@ -1,9 +1,9 @@
-# Confluence features
+# Diffluence features
 
 Every feature below satisfies three rules:
 
 1. **Exact.** It produces the same result, side effects and ordering that Paper produces. The argument is
-   written out below, and a verification mode (`-Dconfluence.verify=true`) recomputes every optimized answer
+   written out below, and a verification mode (`-Ddiffluence.verify=true`) recomputes every optimized answer
    the Paper way at run time and counts mismatches (`semFail`). Release gate: `semFail=0` on the realistic
    benchmark with and without a plugin stack.
 2. **Faster.** It wins against the official Paper jar in interleaved repeated runs (see
@@ -11,13 +11,13 @@ Every feature below satisfies three rules:
 3. **No normal-path overhead.** When it cannot help (few players, few entities, one core) it falls back to the
    unchanged Paper code path with at most a counter or size check.
 
-Parallel features use a small fork-join pool (`confluence.workers`). The tick thread forks *pure* work over an
+Parallel features use a small fork-join pool (`diffluence.workers`). The tick thread forks *pure* work over an
 index range, takes part, waits, and then applies every effect itself in Paper's order. Workers never mutate
 game state, never fire plugin events, and never touch the chunk loader's main-thread paths. Any worker
 exception discards the parallel results and the Paper loop runs instead, which also reproduces Paper's
 behaviour on exceptional paths.
 
-| # | Feature | Switch (`-Dconfluence.…`) | Kind |
+| # | Feature | Switch (`-Ddiffluence.…`) | Kind |
 |---|---|---|---|
 | F1 | Nearest-player index and waypoint table | `nearPlayerIndex`, `waypointTable` | single-thread |
 | F3 | Parallel natural-spawn census | `parallelSpawnState` | multicore |
@@ -25,7 +25,7 @@ behaviour on exceptional paths.
 | F6 | Parallel entity-tracker decisions | `parallelTracker` | multicore |
 | F8 | Unbounded nearest-player search, empty effect-flush skip, grass base-block cache | `nearPlayerUnbounded`, `insideEffectSkip`, `snowyBaseCache` | single-thread |
 
-`-Dconfluence.disable=true` switches every feature off at once (the server is then plain Paper with branding).
+`-Ddiffluence.disable=true` switches every feature off at once (the server is then plain Paper with branding).
 F2, F5 and F7 were built, verified and then dropped because they did not measurably win; see [Dropped](#dropped).
 
 ---
@@ -38,7 +38,7 @@ attempt, every mob target search and every tempt goal: `O(mobs × players)` per 
 (`ServerWaypointManager`) does an `O(players)` pass through Guava table views on *every* player position
 change, which makes it `O(players²)` per tick. Together: ~16% of the main thread at 100 players.
 
-**Index (`confluence.PlayerIndex`).** Each world keeps its players sorted by x. A global epoch is bumped by
+**Index (`diffluence.PlayerIndex`).** Each world keeps its players sorted by x. A global epoch is bumped by
 every player position change (`Entity.setPosRaw`) and every players-list change, and the index is rebuilt
 lazily when the epoch moved. In practice that is about once per tick, because players do not move during
 entity ticking. A query looks only at players inside a horizontal box of half-width `h`. That box provably
@@ -101,7 +101,7 @@ attribute changes. Covered by F1's table verification.
 
 For every tracked entity and every player in view range, Paper's `updatePlayer` computes a visibility
 decision (distance, view distance, tracking range, `broadcastToPlayer`, chunk tracked, `canSee`) and changes
-tracking state only when the decision differs from current membership. Confluence computes all decisions on
+tracking state only when the decision differs from current membership. Diffluence computes all decisions on
 workers first, then runs Paper's tracker loop on the tick thread. That loop calls the real `updatePlayer`
 only for pairs whose decision differs; the others are provably no-ops. `sendChanges` runs in Paper order.
 
@@ -159,7 +159,7 @@ ticks (~8%). In Paper these are **ordered computations over shared state**:
   main thread, in Paper's order.
 
 Running those in parallel changes which mob spawns where, or which event a plugin sees first. Folia does that
-on purpose, and plugins have to be written for it. Confluence parallelizes only the pure parts in between (F3, F6)
+on purpose, and plugins have to be written for it. Diffluence parallelizes only the pure parts in between (F3, F6)
 and removes waste elsewhere (F1, F4, F8).
 
 ## Dropped

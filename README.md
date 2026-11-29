@@ -1,4 +1,4 @@
-# Confluence
+# Diffluence
 
 A Paper fork for Minecraft 26.3 that makes busy servers tick faster without changing how the game plays.
 Every change gives the same result as Paper, in the same order, so plugins, farms and redstone behave exactly
@@ -11,18 +11,18 @@ like on Paper.
 
 ## Download
 
-**[Download confluence-26.3-1.0.0.jar](https://github.com/HabsW/ConfluenceMC/releases/download/v1.0.0/confluence-26.3-1.0.0.jar)**
+**[Download diffluence-26.3-1.0.0.jar](https://github.com/HabsW/DiffluenceMC/releases/download/v1.0.0/diffluence-26.3-1.0.0.jar)**
 
-Older and newer versions are on the [releases page](https://github.com/HabsW/ConfluenceMC/releases).
+Older and newer versions are on the [releases page](https://github.com/HabsW/DiffluenceMC/releases).
 
 ## Install
 
 1. Stop your server and back up your worlds.
-2. Replace your Paper jar with the Confluence jar.
+2. Replace your Paper jar with the Diffluence jar.
 3. Start it the same way as Paper:
 
 ```
-java -Xms8G -Xmx8G -jar confluence-26.3-1.0.0.jar --nogui
+java -Xms8G -Xmx8G -jar diffluence-26.3-1.0.0.jar --nogui
 ```
 
 Configs, worlds and plugins work as they are. To go back, start the Paper jar again.
@@ -41,25 +41,25 @@ Worker threads never run plugin code or fire events. Details and the reasoning f
 ## Performance
 
 100 players (bots over the network) on a survival world with farms, a trading hall and redstone, Paper vs
-Confluence on the same PC (Ryzen 9 9950X3D), 5 paired runs:
+Diffluence on the same PC (Ryzen 9 9950X3D), 5 paired runs:
 
-| | Paper | Confluence |
+| | Paper | Diffluence |
 |---|---|---|
 | Mean tick | 63.8 ms | 49.1 ms (-23.6%) |
 | p99 tick | 75.7 ms | 58.9 ms (-21.8%) |
 | TPS | 15-16 | 20 |
 
-With 12 common plugins installed the gain was 26.5%. At 40 players both servers hold 20 TPS and Confluence
+With 12 common plugins installed the gain was 26.5%. At 40 players both servers hold 20 TPS and Diffluence
 ticks 5% faster, at 10 players 3%. More in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-## Confluence or Conflux?
+## Diffluence or Difflux?
 
-**Confluence** (this one)
-- Behaves exactly like Paper, checked at run time (`-Dconfluence.verify=true`)
+**Diffluence** (this one)
+- Behaves exactly like Paper, checked at run time (`-Ddiffluence.verify=true`)
 - Every plugin works, no changes needed
 - About 20-25% shorter ticks on busy servers, a few percent on small ones
 
-**[Conflux](https://github.com/HabsW/ConfluxMC)**
+**[Difflux](https://github.com/HabsW/DiffluxMC)**
 - Ticks areas of the world that are far apart on different CPU cores
 - Much faster on multicore CPUs: 69% shorter ticks with 100 players in one town, 75% with 30 players on
   far-apart bases
@@ -72,9 +72,9 @@ JVM flags, all optional:
 
 | Flag | Default | |
 |---|---|---|
-| `-Dconfluence.workers=N` | half the cores, max 8 | worker threads, `0` turns them off |
-| `-Dconfluence.disable=true` | off | turns every change off (plain Paper code) |
-| `-Dconfluence.verify=true` | off | testing only: recompute everything the Paper way and log mismatches |
+| `-Ddiffluence.workers=N` | half the cores, max 8 | worker threads, `0` turns them off |
+| `-Ddiffluence.disable=true` | off | turns every change off (plain Paper code) |
+| `-Ddiffluence.verify=true` | off | testing only: recompute everything the Paper way and log mismatches |
 
 Single features can be switched off too, see [docs/FEATURES.md](docs/FEATURES.md).
 
